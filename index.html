@@ -60,6 +60,9 @@ p{color:var(--muted);line-height:1.75}
 .add-button:hover{background:#0874d8;border-color:#0874d8}
 .add-button:disabled{border-color:#40516a;background:#40516a;cursor:not-allowed}
 .notice{border-left:4px solid #168cff;background:#0d1b30;padding:18px 20px;border-radius:8px}
+.order-count{margin:24px 6% 0;text-align:center}
+.order-count-card{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:14px 22px;border:1px solid #168cff;border-radius:12px;background:#101a2b;color:var(--text);font-size:1.05rem}
+.order-count-card strong{color:#168cff;font-size:1.35rem}
 .contact a{color:#ff6969;overflow-wrap:anywhere}
 footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999;font-size:.9rem}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:14px}.hero{padding-top:42px}}
@@ -75,6 +78,9 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
 <section class="hero" id="home">
  <h1>Welkom bij <span>Bombs By Raes</span></h1>
  <p class="lead">Een informatieve plek over vuurwerkcultuur, tradities en veilig omgaan met risico's. Ontdek, lees en blijf veilig.</p>
+</section>
+<section class="order-count" aria-label="Aantal bestellingen">
+ <p class="order-count-card"><strong id="orderCount">0</strong> <span id="orderCountLabel">bestellingen tot nu toe</span></p>
 </section>
 <section id="kerstactie" class="christmas-promo" aria-label="Kerstkorting">
  <strong>🎄 Kerstactie — 5% korting</strong>
@@ -131,6 +137,12 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
 <footer>© 2026 Bombs By Raes · Informatieve website</footer>
 <script>
   (function () {
+    var completedOrders = 0;
+    var orderCount = document.getElementById('orderCount');
+    var orderCountLabel = document.getElementById('orderCountLabel');
+    orderCount.textContent = completedOrders;
+    orderCountLabel.textContent = completedOrders === 1 ? 'bestelling tot nu toe' : 'bestellingen tot nu toe';
+
     var promo = document.getElementById('kerstactie');
     var now = new Date();
     var start = new Date(2026, 11, 23);
