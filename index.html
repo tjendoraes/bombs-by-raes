@@ -36,6 +36,28 @@ p{color:var(--muted);line-height:1.75}
 .price{color:#168cff;font-size:1.15rem;font-weight:900;margin:10px 0 0}
 .order-link{display:block;margin-top:16px;padding:11px 14px;border:1px solid #168cff;border-radius:8px;color:#fff;background:#168cff;text-align:center;font-weight:900;text-decoration:none}
 .order-link:hover{background:#0874d8;border-color:#0874d8}
+.cart-button{position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;background:#168cff;color:#fff;padding:14px 18px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px #0008}
+.cart-count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:8px;padding:0 6px;border-radius:999px;background:#fff;color:#168cff}
+.cart-overlay{position:fixed;inset:0;z-index:30;background:#000b;opacity:0;visibility:hidden;transition:.2s}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{position:absolute;right:0;top:0;width:min(420px,92vw);height:100%;overflow-y:auto;padding:24px;background:#101a2b;box-shadow:-10px 0 30px #0009}
+.cart-drawer h2{margin:0 0 18px}
+.cart-close{float:right;border:0;border-radius:999px;background:#18304c;color:#fff;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.cart-items{display:grid;gap:12px}
+.cart-empty{color:var(--muted);padding:12px 0}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;border:1px solid #18304c;border-radius:10px;background:#0d1726}
+.cart-item strong{display:block;margin-bottom:4px}
+.cart-item-price{color:#168cff;font-weight:900}
+.cart-controls{display:flex;align-items:center;gap:8px}
+.cart-controls button{width:32px;height:32px;border:1px solid #18304c;border-radius:7px;background:#18304c;color:#fff;font-weight:900;cursor:pointer}
+.cart-remove{grid-column:1/-1;border:0;background:none;color:#ff6969;padding:4px 0;text-align:left;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;margin:18px 0;padding-top:16px;border-top:1px solid #18304c;font-size:1.15rem;font-weight:900}
+.cart-order{display:block;width:100%;border:0;border-radius:8px;background:#168cff;color:#fff;padding:14px;font-weight:900;text-decoration:none;text-align:center;cursor:pointer}
+.cart-order:disabled{background:#40516a;cursor:not-allowed}
+.cart-help{color:var(--muted);font-size:.88rem;line-height:1.5}
+.add-button{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid #168cff;border-radius:8px;color:#fff;background:#168cff;text-align:center;font-weight:900;cursor:pointer}
+.add-button:hover{background:#0874d8;border-color:#0874d8}
+.add-button:disabled{border-color:#40516a;background:#40516a;cursor:not-allowed}
 .notice{border-left:4px solid #168cff;background:#0d1b30;padding:18px 20px;border-radius:8px}
 .contact a{color:#ff6969;overflow-wrap:anywhere}
 footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999;font-size:.9rem}
@@ -72,10 +94,10 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
   <h2>Fotogalerij & informatie</h2>
    <p>Afbeeldingen en prijsinformatie. Vraag bij de verkoper naar leeftijd, voorraad, geldigheid van vuurwerkregels en veilige afhandeling.</p>
   <div class="grid">
-    <article class="card photo-card"><img src="images/zalenbommen-pakket.jpg" alt="Pakket van vijf Zom Bums"><div class="card-content"><h3>Zom Bums — pakket</h3><p class="product-name">Zom Bums</p><p class="price">€5 voor 5</p><a class="order-link" href="https://www.snapchat.com/add/tjendoraes26" target="_blank" rel="noopener noreferrer">Bestel hier via Snapchat</a></div></article>
-    <article class="card photo-card"><img src="images/zalenbommen-los.jpg" alt="Losse groene La Bomba"><div class="card-content"><h3>La Bomba — los</h3><p class="product-name">La Bomba</p><p class="price">€1 voor 1</p><a class="order-link" href="https://www.snapchat.com/add/tjendoraes26" target="_blank" rel="noopener noreferrer">Bestel hier via Snapchat</a></div></article>
-    <article class="card photo-card"><span class="sold-out-badge">Uitverkocht</span><img src="images/zalenbommen-voorbeeld.jpg" alt="Zwarte Killerbulldogs"><div class="card-content"><h3>Killerbulldogs — voorbeeld</h3><p class="product-name">Killerbulldogs</p><p class="price">€1 voor 1 · €5 voor 5</p><a class="order-link" href="https://www.snapchat.com/add/tjendoraes26" target="_blank" rel="noopener noreferrer">Bestel hier via Snapchat</a></div></article>
-    <article class="card photo-card"><span class="request-badge">Alleen op aanvraag</span><img src="images/cobra-3-pakket.png" alt="Cobra 3 pakket"><div class="card-content"><h3>Cobra 3 — pakket</h3><p class="product-name">Cobra 3</p><p class="price">€4 per stuk · €20 voor 5</p><a class="order-link" href="https://www.snapchat.com/add/tjendoraes26" target="_blank" rel="noopener noreferrer">Bestel hier via Snapchat</a></div></article>
+    <article class="card photo-card" data-product-id="zom-bums-pakket" data-name="Zom Bums — pakket" data-price="5" data-unit="pakket van 5"><img src="images/zalenbommen-pakket.jpg" alt="Pakket van vijf Zom Bums"><div class="card-content"><h3>Zom Bums — pakket</h3><p class="product-name">Zom Bums</p><p class="price">€5 voor 5</p><button class="add-button" type="button">Aan winkelmandje toevoegen</button></div></article>
+    <article class="card photo-card" data-product-id="la-bomba-los" data-name="La Bomba — los" data-price="1" data-unit="stuk"><img src="images/zalenbommen-los.jpg" alt="Losse groene La Bomba"><div class="card-content"><h3>La Bomba — los</h3><p class="product-name">La Bomba</p><p class="price">€1 voor 1</p><button class="add-button" type="button">Aan winkelmandje toevoegen</button></div></article>
+    <article class="card photo-card" data-product-id="killerbulldogs" data-name="Killerbulldogs" data-price="1" data-unit="stuk"><span class="sold-out-badge">Uitverkocht</span><img src="images/zalenbommen-voorbeeld.jpg" alt="Zwarte Killerbulldogs"><div class="card-content"><h3>Killerbulldogs — voorbeeld</h3><p class="product-name">Killerbulldogs</p><p class="price">€1 voor 1 · €5 voor 5</p><button class="add-button" type="button" disabled>Uitverkocht</button></div></article>
+    <article class="card photo-card" data-product-id="cobra-3-pakket" data-name="Cobra 3 — pakket" data-price="20" data-unit="pakket van 5"><span class="request-badge">Alleen op aanvraag</span><img src="images/cobra-3-pakket.png" alt="Cobra 3 pakket"><div class="card-content"><h3>Cobra 3 — pakket</h3><p class="product-name">Cobra 3</p><p class="price">€4 per stuk · €20 voor 5</p><button class="add-button" type="button">Aan winkelmandje toevoegen</button></div></article>
    <article class="card"><div class="symbol" aria-hidden="true">🎆</div><h3>Vuurwerktradities</h3><p>Lees over de rol van vuurwerk bij vieringen en evenementen.</p></article>
    <article class="card"><div class="symbol" aria-hidden="true">📋</div><h3>Regels en afspraken</h3><p>Controleer altijd de actuele Belgische regels en gemeentelijke voorschriften.</p></article>
    <article class="card"><div class="symbol" aria-hidden="true">🛡️</div><h3>Veiligheid</h3><p>Neem risico's serieus, houd afstand en volg officiële veiligheidsadviezen.</p></article>
@@ -92,6 +114,17 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
    <p>Of via <strong>WhatsApp:</strong> <a href="https://wa.me/32477316606" target="_blank" rel="noopener noreferrer">+32 477 31 66 06</a></p>
  </section>
 </main>
+ <button class="cart-button" id="cartButton" type="button" aria-haspopup="dialog" aria-controls="cartOverlay">Winkelmandje <span class="cart-count" id="cartCount">0</span></button>
+ <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+  <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+   <button class="cart-close" id="cartClose" type="button" aria-label="Winkelmandje sluiten">×</button>
+   <h2 id="cartTitle">Jouw winkelmandje</h2>
+   <div class="cart-items" id="cartItems"></div>
+   <div class="cart-total"><span>Totaal</span><span id="cartTotal">€0</span></div>
+   <button class="cart-order" id="cartOrder" type="button" disabled>Bestel via Snapchat</button>
+   <p class="cart-help" id="cartHelp">Het overzicht wordt gekopieerd en Snapchat wordt geopend. Plak het overzicht daarna in je gesprek.</p>
+  </aside>
+ </div>
 <footer>© 2026 Bombs By Raes · Informatieve website</footer>
 <script>
   (function () {
@@ -100,6 +133,165 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
     var start = new Date(2026, 11, 23);
     var end = new Date(2027, 0, 4);
     if (now >= start && now < end) promo.style.display = 'block';
+
+     var storageKey = 'bombsByRaesCart';
+     var cart = {};
+     try {
+       cart = JSON.parse(localStorage.getItem(storageKey)) || {};
+     } catch (error) {
+       cart = {};
+     }
+
+     var overlay = document.getElementById('cartOverlay');
+     var cartItems = document.getElementById('cartItems');
+     var cartCount = document.getElementById('cartCount');
+     var cartTotal = document.getElementById('cartTotal');
+     var cartOrder = document.getElementById('cartOrder');
+     var cartHelp = document.getElementById('cartHelp');
+
+     function saveCart() {
+       try {
+         localStorage.setItem(storageKey, JSON.stringify(cart));
+       } catch (error) {}
+       renderCart();
+     }
+
+     function formatMoney(amount) {
+       return '€' + amount.toFixed(2).replace('.00', '').replace('.', ',');
+     }
+
+     function renderCart() {
+       cartItems.replaceChildren();
+       var count = 0;
+       var total = 0;
+
+       Object.keys(cart).forEach(function (id) {
+         var item = cart[id];
+         if (!item.quantity) return;
+         count += item.quantity;
+         total += item.price * item.quantity;
+
+         var row = document.createElement('div');
+         row.className = 'cart-item';
+
+         var info = document.createElement('div');
+         var name = document.createElement('strong');
+         name.textContent = item.name;
+         var price = document.createElement('span');
+         price.className = 'cart-item-price';
+         price.textContent = formatMoney(item.price) + ' per ' + (item.unit || 'stuk');
+         info.append(name, price);
+
+         var controls = document.createElement('div');
+         controls.className = 'cart-controls';
+         var minus = document.createElement('button');
+         minus.type = 'button';
+         minus.textContent = '−';
+         minus.setAttribute('aria-label', 'Aantal verlagen');
+         minus.addEventListener('click', function () {
+           item.quantity -= 1;
+           if (item.quantity <= 0) delete cart[id];
+           saveCart();
+         });
+         var quantity = document.createElement('span');
+         quantity.textContent = item.quantity;
+         var plus = document.createElement('button');
+         plus.type = 'button';
+         plus.textContent = '+';
+         plus.setAttribute('aria-label', 'Aantal verhogen');
+         plus.addEventListener('click', function () {
+           item.quantity += 1;
+           saveCart();
+         });
+         controls.append(minus, quantity, plus);
+
+         var remove = document.createElement('button');
+         remove.type = 'button';
+         remove.className = 'cart-remove';
+         remove.textContent = 'Verwijderen';
+         remove.addEventListener('click', function () {
+           delete cart[id];
+           saveCart();
+         });
+
+         row.append(info, controls, remove);
+         cartItems.appendChild(row);
+       });
+
+       if (!count) {
+         var empty = document.createElement('p');
+         empty.className = 'cart-empty';
+         empty.textContent = 'Je winkelmandje is leeg.';
+         cartItems.appendChild(empty);
+       }
+
+       cartCount.textContent = count;
+       cartTotal.textContent = formatMoney(total);
+       cartOrder.disabled = count === 0;
+     }
+
+     document.querySelectorAll('[data-product-id]').forEach(function (card) {
+       var button = card.querySelector('.add-button');
+       if (!button || button.disabled) return;
+       button.addEventListener('click', function () {
+         var id = card.dataset.productId;
+         if (!cart[id]) {
+           cart[id] = {
+             name: card.dataset.name,
+             price: Number(card.dataset.price),
+             unit: card.dataset.unit,
+             quantity: 0
+           };
+         }
+         cart[id].quantity += 1;
+         saveCart();
+         overlay.classList.add('open');
+         overlay.setAttribute('aria-hidden', 'false');
+       });
+     });
+
+     document.getElementById('cartButton').addEventListener('click', function () {
+       overlay.classList.add('open');
+       overlay.setAttribute('aria-hidden', 'false');
+     });
+     document.getElementById('cartClose').addEventListener('click', closeCart);
+     overlay.addEventListener('click', function (event) {
+       if (event.target === overlay) closeCart();
+     });
+     document.addEventListener('keydown', function (event) {
+       if (event.key === 'Escape') closeCart();
+     });
+
+     function closeCart() {
+       overlay.classList.remove('open');
+       overlay.setAttribute('aria-hidden', 'true');
+     }
+
+     cartOrder.addEventListener('click', function () {
+       var lines = ['Hallo, ik wil graag bestellen:'];
+       var total = 0;
+       Object.keys(cart).forEach(function (id) {
+         var item = cart[id];
+         lines.push(item.quantity + 'x ' + item.name + ' — ' + formatMoney(item.price * item.quantity));
+         total += item.price * item.quantity;
+       });
+       lines.push('Totaal: ' + formatMoney(total));
+       var message = lines.join('\n');
+
+       if (navigator.clipboard && window.isSecureContext) {
+         navigator.clipboard.writeText(message).then(function () {
+           cartHelp.textContent = 'Het overzicht is gekopieerd. Plak het in je Snapchat-gesprek.';
+         }).catch(function () {
+           cartHelp.textContent = 'Het overzicht kon niet worden gekopieerd. Selecteer het winkelmandje en stuur het handmatig.';
+         });
+       } else {
+         cartHelp.textContent = 'Kopieer het overzicht handmatig voordat je Snapchat opent.';
+       }
+
+       window.open('https://www.snapchat.com/add/tjendoraes26', '_blank', 'noopener,noreferrer');
+     });
+
+     renderCart();
   }());
 </script>
 </body>
