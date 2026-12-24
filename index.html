@@ -68,7 +68,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
 <header>
  <div class="brand">BOMBS <span>BY RAES</span></div>
  <nav aria-label="Hoofdnavigatie">
-  <a href="#over">Over ons</a><a href="#menu">Bestellen</a><a href="#kerstactie">Kerstactie</a><a href="#galerij">Galerij</a><a href="#veiligheid">Veiligheid</a><a href="#contact">Contact</a>
+  <a href="#over">Over ons</a><a href="#menu">Bestellen</a><a href="#kerstactie">Kerstactie</a><a href="#galerij">Galerij</a><a href="#" id="navCart">Winkelmandje (<span id="navCartCount">0</span>)</a><a href="#veiligheid">Veiligheid</a><a href="#contact">Contact</a>
  </nav>
 </header>
 <section class="hero" id="home">
@@ -145,6 +145,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
      var overlay = document.getElementById('cartOverlay');
      var cartItems = document.getElementById('cartItems');
      var cartCount = document.getElementById('cartCount');
+     var navCartCount = document.getElementById('navCartCount');
      var cartTotal = document.getElementById('cartTotal');
      var cartOrder = document.getElementById('cartOrder');
      var cartHelp = document.getElementById('cartHelp');
@@ -226,6 +227,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
        }
 
        cartCount.textContent = count;
+       navCartCount.textContent = count;
        cartTotal.textContent = formatMoney(total);
        cartOrder.disabled = count === 0;
      }
@@ -251,6 +253,11 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
      });
 
      document.getElementById('cartButton').addEventListener('click', function () {
+       overlay.classList.add('open');
+       overlay.setAttribute('aria-hidden', 'false');
+     });
+     document.getElementById('navCart').addEventListener('click', function (event) {
+       event.preventDefault();
        overlay.classList.add('open');
        overlay.setAttribute('aria-hidden', 'false');
      });
