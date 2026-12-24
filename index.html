@@ -59,6 +59,13 @@ p{color:var(--muted);line-height:1.75}
 .cart-order{display:block;width:100%;border:0;border-radius:8px;background:#168cff;color:#fff;padding:14px;font-weight:900;text-decoration:none;text-align:center;cursor:pointer}
 .cart-order:disabled{background:#40516a;cursor:not-allowed}
 .cart-help{color:var(--muted);font-size:.88rem;line-height:1.5}
+.delivery-area{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr);gap:18px;align-items:stretch}
+.delivery-area-card{padding:22px;border:1px solid #18304c;border-radius:14px;background:#101a2b}
+.delivery-area-card strong{color:#168cff}
+.delivery-places{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.delivery-place{padding:7px 10px;border:1px solid #168cff;border-radius:999px;color:#fff;background:#0d1b30;font-size:.9rem;font-weight:800}
+.delivery-map{width:100%;min-height:320px;border:0;border-radius:14px}
+@media (max-width:720px){.delivery-area{grid-template-columns:1fr}.delivery-map{min-height:280px}}
 .add-button{display:block;width:100%;margin-top:16px;padding:11px 14px;border:1px solid #168cff;border-radius:8px;color:#fff;background:#168cff;text-align:center;font-weight:900;cursor:pointer}
 .add-button:hover{background:#0874d8;border-color:#0874d8}
 .add-button:disabled{border-color:#40516a;background:#40516a;cursor:not-allowed}
@@ -75,7 +82,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
 <header>
  <div class="brand">BOMBS <span>BY RAES</span></div>
  <nav aria-label="Hoofdnavigatie">
-  <a href="#over">Over ons</a><a href="#menu">Bestellen</a><a href="#kerstactie">Kerstactie</a><a href="#galerij">Galerij</a><a href="#" id="navCart">Winkelmandje (<span id="navCartCount">0</span>)</a><a href="#veiligheid">Veiligheid</a><a href="#contact">Contact</a>
+  <a href="#over">Over ons</a><a href="#menu">Bestellen</a><a href="#leveringsgebied">Leveringen</a><a href="#kerstactie">Kerstactie</a><a href="#galerij">Galerij</a><a href="#" id="navCart">Winkelmandje (<span id="navCartCount">0</span>)</a><a href="#veiligheid">Veiligheid</a><a href="#contact">Contact</a>
  </nav>
 </header>
 <section class="hero" id="home">
@@ -100,6 +107,22 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
    <h2>Bestellen</h2>
    <img src="images/bestelmenu.jpg" alt="Bestelmenu Bombs By Raes met prijzen en samengestelde pakketten">
   </section>
+ <section id="leveringsgebied">
+  <h2>Leveringsgebied</h2>
+  <div class="delivery-area">
+   <div class="delivery-area-card">
+    <p><strong>Leveringen mogelijk in:</strong></p>
+    <div class="delivery-places" aria-label="Gemeenten in het leveringsgebied">
+     <span class="delivery-place">Aartrijke</span>
+     <span class="delivery-place">Torhout</span>
+     <span class="delivery-place">Gistel</span>
+     <span class="delivery-place">Kortemark</span>
+    </div>
+    <p>Ben je in een andere gemeente? Vraag via Snapchat of WhatsApp of levering mogelijk is.</p>
+   </div>
+   <iframe class="delivery-map" title="Kaart van het leveringsgebied" src="https://www.openstreetmap.org/export/embed.html?bbox=2.8500%2C50.9500%2C3.1800%2C51.2200&amp;layer=mapnik" loading="lazy"></iframe>
+  </div>
+ </section>
  <section id="galerij">
   <h2>Fotogalerij & informatie</h2>
    <p>Afbeeldingen en prijsinformatie. Vraag bij de verkoper naar leeftijd, voorraad, geldigheid van vuurwerkregels en veilige afhandeling.</p>
