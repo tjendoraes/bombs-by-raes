@@ -101,6 +101,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
   <h2>Fotogalerij & informatie</h2>
    <p>Afbeeldingen en prijsinformatie. Vraag bij de verkoper naar leeftijd, voorraad, geldigheid van vuurwerkregels en veilige afhandeling.</p>
   <div class="grid">
+    <article class="card photo-card"><span class="sold-out-badge">Niet meer beschikbaar</span><img src="images/secret-santa-pack.jpg" alt="Secret Santa Pack kersteditie met kerstmuts"><div class="card-content"><h3>Secret Santa Pack</h3><p class="product-name">Kersteditie</p><button class="add-button" type="button" disabled>Niet meer beschikbaar</button></div></article>
     <article class="card photo-card"><span class="coming-soon-badge">Coming soon!!!</span><img src="images/cobra-6-coming-soon.png" alt="Cobra 6 vuurwerk — binnenkort beschikbaar"><div class="card-content"><h3>Cobra 6</h3><p class="product-name">Binnenkort beschikbaar</p></div></article>
     <article class="card photo-card"><span class="coming-soon-badge">Coming soon!!!</span><img src="images/dumbum-200-coming-soon.png" alt="Dumbum 200 shots — binnenkort beschikbaar"><div class="card-content"><h3>Dumbum 200 shots</h3><p class="product-name">Binnenkort beschikbaar</p></div></article>
     <article class="card photo-card"><span class="coming-soon-badge">Coming soon!!!</span><img src="images/psex-coming-soon.png" alt="Psex vuurwerk — binnenkort beschikbaar"><div class="card-content"><h3>Psex</h3><p class="product-name">Binnenkort beschikbaar</p></div></article>
@@ -131,7 +132,7 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
    <div class="cart-items" id="cartItems"></div>
    <div class="cart-total"><span>Totaal</span><span id="cartTotal">€0</span></div>
    <button class="cart-order" id="cartOrder" type="button" disabled>Bestel via Snapchat</button>
-   <p class="cart-help" id="cartHelp">Het overzicht wordt gekopieerd en Snapchat wordt geopend. Plak het overzicht daarna in je gesprek.</p>
+   <p class="cart-help" id="cartHelp">Het bestellingsoverzicht wordt gedeeld via Snapchat. Kies daarna het juiste gesprek.</p>
   </aside>
  </div>
 <footer>© 2026 Bombs By Raes · Informatieve website</footer>
@@ -328,17 +329,30 @@ footer{border-top:1px solid #18304c;text-align:center;padding:26px 6%;color:#999
        lines.push('Totaal: ' + formatMoney(total));
        var message = lines.join('\n');
 
-       if (navigator.clipboard && window.isSecureContext) {
-         navigator.clipboard.writeText(message).then(function () {
-           cartHelp.textContent = 'Het overzicht is gekopieerd. Plak het in je Snapchat-gesprek.';
-         }).catch(function () {
-           cartHelp.textContent = 'Het overzicht kon niet worden gekopieerd. Selecteer het winkelmandje en stuur het handmatig.';
+       if (navigator.share) {
+         navigator.share({
+           title: 'Bestelling Bombs By Raes',
+           text: message
+         }).then(function () {
+           cartHelp.textContent = 'Het bestellingsoverzicht is gedeeld.';
+         }).catch(function (error) {
+           if (error && error.name === 'AbortError') {
+             cartHelp.textContent = 'Delen is geannuleerd.';
+             return;
+           }
+           cartHelp.textContent = 'Delen via Snapchat lukt niet in deze browser.';
          });
        } else {
-         cartHelp.textContent = 'Kopieer het overzicht handmatig voordat je Snapchat opent.';
+           var userAgent = navigator.userAgent || '';
+           if (/Android/i.test(userAgent)) {
+             window.location.href = 'intent://chat#Intent;scheme=snapchat;package=com.snapchat.android;end';
+           } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
+             window.location.href = 'snapchat://chat';
+           } else {
+             window.open('https://web.snapchat.com/', '_blank', 'noopener,noreferrer');
+           }
+           cartHelp.textContent = 'Snapchat wordt geopend in je chat-overzicht.';
        }
-
-       window.open('https://www.snapchat.com/add/tjendoraes26', '_blank', 'noopener,noreferrer');
      });
 
      renderCart();
